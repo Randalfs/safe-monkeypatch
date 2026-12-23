@@ -56,6 +56,7 @@ alert_hook = Injection(
     name="brain_alert_hook",
     anchor=("print", "msg"),
     block=[
+        "    # Brain hook — installed by patcher\n",
         "    if BRAIN_ENABLED:\n",
         "        try:\n",
         "            extra = explain(alert)\n",
@@ -77,7 +78,7 @@ apply_patches("live_module.py", [top_import, alert_hook])
 Injection(
     kind:            "top" | "before",
     block:           list[str],           # each line ends in "\n"
-    already_marker:  str,                 # any substring unique to this patch
+    already_marker:  str,                 # any substring unique to this patch; it must be in `block`
     name:            str,                 # short label for logs
     anchor:          tuple[str, ...] = (), # required for kind="before"
 )
